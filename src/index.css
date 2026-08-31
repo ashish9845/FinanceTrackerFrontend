@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; min-height: 100vh; margin: 0; }
+* { font-family: 'Poppins'; }
+h1,h2,h3 { font-family: 'Poppins'; font-weight: 700; letter-spacing: -0.02em; }
+.mono { font-family: 'Poppins'; font-weight: 500; }
+
+@layer base {
+  body { @apply bg-paper dark:bg-[#050A08] text-ink dark:text-[#E8ECE6] antialiased overflow-x-hidden; background-image: radial-gradient(rgba(14,59,46,0.035) 1px, transparent 1px); background-size: 20px 20px; }
+  #root { @apply min-h-screen flex flex-col; }
+  /* Focus visible for a11y */
+  :focus-visible { @apply outline-none ring-2 ring-forest/30 ring-offset-2 ring-offset-paper; }
+}
+
+@layer utilities {
+  .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .lokta { background-image: radial-gradient(rgba(14,59,46,0.04) 1px, transparent 1px); background-size: 18px 18px; }
+  .recharts-wrapper, .recharts-wrapper:focus, .recharts-surface, .recharts-surface:focus { outline: none !important; }
+  /* Subtle professional hover */
+  .stamp { transition: transform 120ms ease, box-shadow 120ms ease; }
+  .stamp:active { transform: scale(0.98); }
+  .stamp:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  @media (prefers-reduced-motion: reduce) { .stamp, .stamp:hover, .stamp:active { transform: none; transition: none; } }
+}
